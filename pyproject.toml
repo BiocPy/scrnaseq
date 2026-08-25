@@ -7,7 +7,30 @@ authors = [
     { name = "Jayaram Kancherla", email = "jayaram.kancherla@gmail.com" }
 ]
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "delayedarray>=0.5.1",
+    "dolomite-base>=0.4.2",
+    "dolomite-matrix>=0.4.1",
+    "dolomite-ranges>=0.3.0",
+    "dolomite-sce>=0.3.0",
+    "gypsum-client>=0.1.3",
+    "importlib-metadata>=9.0.0 ; python_full_version < '3.8'",
+    "singlecellexperiment>=0.6.4",
+    "summarizedexperiment>=0.7.0",
+]
+
+[project.optional-dependencies]
+optional = [
+    "anndata>=0.13.2",
+    "scipy>=1.18.1",
+]
+testing = [
+    "anndata>=0.13.2",
+    "pytest>=9.1.1",
+    "pytest-cov>=7.1.0",
+    "scipy>=1.18.1",
+    "setuptools>=84.0.0",
+]
 
 [build-system]
 requires = ["hatchling", "hatch-vcs"]
