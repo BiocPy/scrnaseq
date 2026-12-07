@@ -153,4 +153,7 @@ if has_anndata:
     def save_dataset_anndata(x: anndata.AnnData, path: str, metadata: dict):
         """Save :py:class:`~anndata.AnnData` to disk."""
         _sce = SingleCellExperiment.from_anndata(x)
+        assays = _sce.get_assays()
+        if None in assays:
+            _sce = _sce.set_assays({k: v for k, v in assays.items() if k is not None})
         return save_dataset(_sce, path, metadata)
