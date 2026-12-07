@@ -1,6 +1,6 @@
 # Changelog
 
-## Version 0.3.1 - 9.3.2
+## Version 0.3.1 - 0.3.2
 
 - Make pandas optional. List and search functions now return a `BiocFrame` object.
 - Since scipy is only used during upload, the package loads it dynamically and makes it optional.
