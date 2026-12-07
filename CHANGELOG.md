@@ -1,9 +1,10 @@
 # Changelog
 
-## Version 0.3.1
+## Version 0.3.1 - 9.3.2
 
 - Make pandas optional. List and search functions now return a `BiocFrame` object.
 - Since scipy is only used during upload, the package loads it dynamically and makes it optional.
+- Fix bug with anndata and remove min version for dolomite-base.
 
 ## Version 0.3.0
 
