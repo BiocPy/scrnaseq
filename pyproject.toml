@@ -1,12 +1,34 @@
 [project]
 name = "scrnaseq"
-dynamic = ["version"]
+dynamic = [
+    "version",
+]
 description = "Collection of Public Single-Cell RNA-Seq Datasets"
 readme = "README.md"
 authors = [
-    { name = "Jayaram Kancherla", email = "jayaram.kancherla@gmail.com" }
+    { name = "Jayaram Kancherla", email = "jayaram.kancherla@gmail.com" },
 ]
 requires-python = ">=3.12"
+keywords = [
+    "bioinformatics",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Scientific/Engineering",
+    "Topic :: Scientific/Engineering :: Bio-Informatics",
+    "Typing :: Typed",
+]
 dependencies = [
     "delayedarray>=0.5.1",
     "dolomite-base>=0.4.2",
@@ -18,6 +40,17 @@ dependencies = [
     "singlecellexperiment>=0.6.4",
     "summarizedexperiment>=0.7.0",
 ]
+
+
+[project.license]
+file = "LICENSE.txt"
+
+
+[project.urls]
+Homepage = "https://github.com/BiocPy/scrnaseq"
+Documentation = "https://biocpy.github.io/scrnaseq/"
+Source = "https://github.com/BiocPy/scrnaseq"
+"Bug Tracker" = "https://github.com/BiocPy/scrnaseq/issues"
 
 [project.optional-dependencies]
 optional = [
@@ -33,7 +66,10 @@ testing = [
 ]
 
 [build-system]
-requires = ["hatchling", "hatch-vcs"]
+requires = [
+    "hatchling",
+    "hatch-vcs",
+]
 build-backend = "hatchling.build"
 
 [tool.hatch.version]
@@ -42,17 +78,27 @@ fallback-version = "0.1.0"
 
 [tool.ruff]
 line-length = 120
-src = ["src"]
-exclude = ["tests", "docs"]
+src = [
+    "src",
+]
+exclude = [
+    "tests",
+    "docs",
+]
 
 [tool.ruff.lint]
-extend-ignore = ["F821"]
+extend-ignore = [
+    "F821",
+]
 
 [tool.ruff.lint.pydocstyle]
 convention = "google"
 
 [tool.ruff.lint.per-file-ignores]
-"__init__.py" = ["E402", "F401"]
+"__init__.py" = [
+    "E402",
+    "F401",
+]
 
 [tool.ruff.format]
 docstring-code-format = true
@@ -63,16 +109,10 @@ strict = true
 
 [tool.pytest.ini_options]
 addopts = "--cov --cov-report term-missing"
-testpaths = ["tests"]
-
-[dependency-groups]
-dev = [
-    "furo>=2025.12.19",
-    "linkify-it-py>=2.1.1",
-    "mypy>=2.3.1",
-    "myst-nb>=1.4.0",
-    "pytest>=9.1.1",
-    "pytest-cov>=7.1.0",
-    "sphinx>=9.1.0",
-    "sphinx-autodoc-typehints>=3.13.4",
+testpaths = [
+    "tests",
 ]
+
+[tool.bandit]
+exclude_dirs = ["tests"]
+skips = ["B110"]
